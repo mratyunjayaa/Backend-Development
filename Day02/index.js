@@ -53,27 +53,6 @@ app.post("/book", (req, res) => {
     });
 });
 
-// DELETE a book by ID
-app.delete("/book/:id", (req, res) => {
-    const bookId = Number(req.params.id);
-    
-    // Find the index of the book in the array
-    const bookIndex = Bookstore.findIndex(b => b.id === bookId);
-
-    // If findIndex returns -1, it means the book wasn't found
-    if (bookIndex === -1) {
-        return res.status(404).send({ message: "Book not found. Cannot delete." });
-    }
-
-    // Remove 1 item at the specified index
-    const deletedBook = Bookstore.splice(bookIndex, 1);
-
-    // Send back a success message along with the deleted book info
-    res.send({
-        message: "Book deleted successfully!",
-        deletedBook: deletedBook[0]
-    });
-});
 
 // PATCH (partially update) a book by ID
 app.patch("/book/:id", (req, res) => {
@@ -97,6 +76,16 @@ app.patch("/book/:id", (req, res) => {
         updatedBook: book
     });
 });
+
+app.delete("/book/:id" , (req, res)=>{
+    const id = parseInt(req.params.id) ;
+    const index = Bookstore.findIndex(info=> info.id === id );
+    console.log(index);
+    Bookstore.splice(index,1)
+
+    res.send("Data is Successfully deleted !!")
+
+})
 
 app.listen(4000, () => {
     console.log("Server is running on port 4000");
